@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>LinkedIn Automation</title></head>
+  <body>
+    <h3>LinkedIn Automation Control</h3>
+    <p>Paste your session_id returned by the extension → server.</p>
+    <label>API Base: <input id="base" value="http://localhost:8000" size="40"></label><br>
+    <label>Session ID: <input id="sid" size="40"></label><br>
+    <label>Profile URL: <input id="url" size="60" placeholder="https://www.linkedin.com/in/..."></label><br>
+    <label>Action: 
+      <select id="action">
+        <option value="connect">connect</option>
+        <option value="message">message</option>
+      </select>
+    </label><br>
+    <textarea id="msg" rows="4" cols="60" placeholder="Message text (only for 'message')"></textarea><br>
+    <button id="go">Submit</button>
+    <pre id="out"></pre>
+    <script>
+      document.getElementById("go").onclick = async () => {
+        const base = document.getElementById("base").value;
+        const sid = document.getElementById("sid").value;
+        const url = document.getElementById("url").value;
+        const action = document.getElementById("action").value;
+        const msg = document.getElementById("msg").value;
+        let ep = "/connect";
+        let body = { session_id: sid, profile_url: url };
+        if (action === "message") {
+          ep = "/message";
+          body.message = msg;
+        }
+        try {
+          const r = await fetch(base + ep, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          });
+          const j = await r.json();
+          document.getElementById("out").textContent = JSON.stringify(j, null, 2);
+        } catch (e) {
+          document.getElementById("out").textContent = "Error: " + e;
+        }
+      };
+    </script>
+  </body>
+</html>

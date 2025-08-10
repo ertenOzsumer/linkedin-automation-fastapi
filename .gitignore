@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Envs
+.venv/
+.env
+.env.*
+
+# Selenium / Artifacts
+reports/
+logs/
+tmp/
+
+# IDE
+.vscode/
+.idea/
+
+# Node/Extension build (if any future build step is added)
+node_modules/
